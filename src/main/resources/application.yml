@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: kafka-spring-lab
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: lab-group
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      properties:
+        isolation.level: read_committed
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      enable.idempotence: true
+      properties:
+        max.in.flight.requests.per.connection: 5
+    streams:
+      application-id: wordcount-app
+      properties:
+        processing.guarantee: exactly_once_v2
+        default.key.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+        default.value.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+logging:
+  level:
+    org.apache.kafka: WARN
+    org.springframework.kafka: INFO
